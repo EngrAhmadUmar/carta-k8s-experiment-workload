@@ -1,0 +1,42 @@
+{
+  "name": "carta-k8s-experiment-workload",
+  "version": "1.0.0",
+  "description": "Instrumented CARTA workload generator for Kubernetes performance and resilience experiments (MSc dissertation reproducibility package).",
+  "private": false,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/EngrAhmadUmar/carta-k8s-experiment-workload.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "postinstall": "npm run build:protobuf",
+    "build:protobuf": "cd protobuf && bash build_proto.sh",
+    "test": "react-scripts test --env=node --maxWorkers=1 --verbose --no-cache --forceExit --watchAll=false",
+    "test:baseline": "npm test -- --testPathPattern=baseline-experiment",
+    "test:exp1": "npm test -- --testPathPattern=experiment-1-enhanced-workload",
+    "test:exp2": "npm test -- --testPathPattern=experiment-2-enhanced-workload",
+    "test:exp3": "npm test -- --testPathPattern=experiment-3-resource-optimization",
+    "test:exp4": "npm test -- --testPathPattern=experiment-4-failure-recovery",
+    "verify:cluster": "bash scripts/verify-cluster.sh"
+  },
+  "dependencies": {
+    "lodash": "^4.17.21",
+    "node-fetch": "^3.3.2",
+    "react-scripts": "^5.0.1",
+    "ws": "^8.13.0"
+  },
+  "devDependencies": {
+    "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
+    "@types/jest": "^29.5.2",
+    "@types/lodash": "^4.17.0",
+    "@types/node": "^20.3.2",
+    "jest-watch-typeahead": "^0.6.5",
+    "mobx": "^6.9.0",
+    "protobufjs": "7.2.6",
+    "protobufjs-cli": "1.1.2",
+    "rxjs": "^7.8.1",
+    "typescript": "^4.1.5"
+  }
+}

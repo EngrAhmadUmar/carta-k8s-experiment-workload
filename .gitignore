@@ -1,0 +1,12 @@
+node_modules/
+protobuf/build/
+src/test/auth-tokens.json
+multi-node-results/**/*
+!multi-node-results/.gitkeep
+!multi-node-results/**/.gitkeep
+.env
+*.log
+.DS_Store
+coverage/
+build/
+.npm/
